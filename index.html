@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Laboratorio - Ensayos de Compresión</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b91c1c;
+      --warn-bg: #fee2e2;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; }
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tab-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: var(--accent); }
+    main { max-width: 980px; margin: 1.5rem auto; padding: 0 1rem; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 0.5rem; color: var(--primary); }
+    h2 { font-size: 1.2rem; margin-bottom: 0.75rem; color: var(--primary); }
+    p.muted { color: var(--muted); font-size: 0.95rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
+    input, select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-secondary { background: #334155; }
+    .cert-box {
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 1.25rem;
+      background: #f8fafc;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 0.6rem; text-align: left; }
+    th { background: #f8fafc; color: var(--primary); }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">LABCONCRETO DEMO | Ensayos a Compresión</div>
+    <nav class="tabs no-print">
+      <button class="tab-btn active" onclick="showTab('web', this)">1. Web Comercial</button>
+      <button class="tab-btn" onclick="showTab('sim', this)">2. Simulador de Ensayo</button>
+      <button class="tab-btn" onclick="showTab('portal', this)">3. Portal Cliente (Servidor)</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PESTAÑA 1: LANDING PAGE -->
+    <section id="web" class="section active">
+      <div class="card">
+        <h1>Ensayos de Resistencia a la Compresión de Concreto</h1>
+        <p class="muted">
+          Control de calidad para obras y constructoras: registro de testigos/probetas, cálculo de resistencia (kg/cm²)
+          y emisión de certificados digitales en su propio servidor.
+        </p>
+        <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button class="btn" onclick="showTab('sim', document.querySelectorAll('.tab-btn')[1])">Probar Simulador de Cálculo</button>
+          <button class="btn btn-secondary" onclick="showTab('portal', document.querySelectorAll('.tab-btn')[2])">Ver Portal de Clientes</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h2>Rotura a 7, 14 y 28 días</h2>
+          <p class="muted">Seguimiento ordenado de fechas de ensayo para probetas cilíndricas estándar de 15 cm × 30 cm.</p>
+        </div>
+        <div class="card">
+          <h2>Certificados Rápidos</h2>
+          <p class="muted">Generación estandarizada con carga máxima, esfuerzo obtenido y porcentaje respecto a f'c.</p>
+        </div>
+        <div class="card">
+          <h2>Servidor Centralizado</h2>
+          <p class="muted">Respaldo interno de registros y acceso ágil para que cada cliente consulte sus resultados.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: SIMULADOR DE ENSAYO Y CERTIFICADO -->
+    <section id="sim" class="section">
+      <div class="grid-2">
+        <div class="card no-print">
+          <h2>Registrar Probeta de Prueba</h2>
+          <label>Cliente / Obra</label>
+          <input id="obra" type="text" value="Obra Residencial Los Álamos" />
+
+          <label>Código de Probeta / Muestra</label>
+          <input id="codigo" type="text" value="PROB-2026-014" />
+
+          <div class="grid-2">
+            <div>
+              <label>Edad de ensayo (días)</label>
+              <select id="edad">
+                <option value="7">7 días</option>
+                <option value="14">14 días</option>
+                <option value="28" selected>28 días</option>
+              </select>
+            </div>
+            <div>
+              <label>f'c diseño (kg/cm²)</label>
+              <input id="fc" type="number" value="210" min="50" step="10" />
+            </div>
+          </div>
+
+          <label>Carga máxima registrada (kgf)</label>
+          <input id="carga" type="number" value="40500" min="100" step="100" />
+
+          <button class="btn" onclick="calcularEnsayo()">Calcular y Actualizar Vista</button>
+          <button class="btn btn-secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
+        </div>
+
+        <div class="card">
+          <h2>Vista Previa de Resultado (Ejemplo)</h2>
+          <div id="certificado" class="cert-box">
+            <p><strong>Obra:</strong> <span id="out-obra">Obra Residencial Los Álamos</span></p>
+            <p><strong>Código:</strong> <span id="out-codigo">PROB-2026-014</span> | <strong>Edad:</strong> <span id="out-edad">28 días</span></p>
+            <p><strong>Área probeta Ø15 cm:</strong> ~176.71 cm²</p>
+            <p><strong>Resistencia obtenida:</strong> <strong id="out-res">229.19 kg/cm²</strong></p>
+            <p><strong>Resistencia de diseño (f'c):</strong> <span id="out-fc">210 kg/cm²</span></p>
+            <p style="margin-top: 0.5rem;">
+              <strong>Cumplimiento:</strong> <span id="out-pct">109.1% de f'c</span>
+              <span id="out-badge" class="badge badge-ok">CUMPLE REFERENCIAL</span>
+            </p>
+            <p class="muted" style="margin-top: 0.75rem; font-size: 0.8rem;">
+              * Maqueta demostrativa con fines de presentación comercial.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: PORTAL DE CLIENTES EN SERVIDOR -->
+    <section id="portal" class="section">
+      <div class="card">
+        <h2>Consulta de Certificados en Servidor (Demo Cliente)</h2>
+        <p class="muted">Ejemplo de cómo un cliente o ingeniero residente buscaría sus ensayos desde el servidor.</p>
+        <div style="margin-top: 0.75rem; max-width: 360px;">
+          <label>Filtrar por obra o código</label>
+          <input id="filtro" type="text" placeholder="Ej. Los Álamos o PROB-014" onkeyup="filtrarTabla()" />
+        </div>
+        <table id="tabla-ensayos">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Obra</th>
+              <th>Edad</th>
+              <th>Esfuerzo</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PROB-2026-012</td>
+              <td>Obra Residencial Los Álamos</td>
+              <td>7 días</td>
+              <td>162.4 kg/cm²</td>
+              <td><span class="badge badge-ok">Listo</span></td>
+            </tr>
+            <tr>
+              <td>PROB-2026-014</td>
+              <td>Obra Residencial Los Álamos</td>
+              <td>28 días</td>
+              <td>229.2 kg/cm²</td>
+              <td><span class="badge badge-ok">Listo</span></td>
+            </tr>
+            <tr>
+              <td>PROB-2026-019</td>
+              <td>Pavimentación Sector Norte</td>
+              <td>14 días</td>
+              <td>178.0 kg/cm²</td>
+              <td><span class="badge badge-warn">En revisión</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function calcularEnsayo() {
+      const obra = document.getElementById('obra').value.trim() || 'Sin especificar';
+      const codigo = document.getElementById('codigo').value.trim() || 'SIN-COD';
+      const edad = document.getElementById('edad').value;
+      const fc = parseFloat(document.getElementById('fc').value) || 210;
+      const carga = parseFloat(document.getElementById('carga').value) || 0;
+
+      // Área nominal de cilindro de 15 cm de diámetro: pi * (7.5)^2
+      const area = Math.PI * Math.pow(7.5, 2);
+      const esfuerzo = carga / area;
+      const pct = (esfuerzo / fc) * 100;
+
+      document.getElementById('out-obra').textContent = obra;
+      document.getElementById('out-codigo').textContent = codigo;
+      document.getElementById('out-edad').textContent = edad + ' días';
+      document.getElementById('out-res').textContent = esfuerzo.toFixed(2) + ' kg/cm²';
+      document.getElementById('out-fc').textContent = fc + ' kg/cm²';
+      document.getElementById('out-pct').textContent = pct.toFixed(1) + '% de f\'c';
+
+      const badge = document.getElementById('out-badge');
+      if (pct >= 100) {
+        badge.textContent = 'CUMPLE REFERENCIAL';
+        badge.className = 'badge badge-ok';
+      } else {
+        badge.textContent = 'MENOR A f\'c';
+        badge.className = 'badge badge-warn';
+      }
+    }
+
+    function filtrarTabla() {
+      const q = document.getElementById('filtro').value.toLowerCase();
+      const filas = document.querySelectorAll('#tabla-ensayos tbody tr');
+      filas.forEach(tr => {
+        const texto = tr.textContent.toLowerCase();
+        tr.style.display = texto.includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
