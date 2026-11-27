@@ -1,296 +1,298 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demo Laboratorio - Ensayos de Compresión</title>
-  <style>
-    :root {
-      --primary: #1e3a5f;
-      --accent: #0284c7;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --warn: #b91c1c;
-      --warn-bg: #fee2e2;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 1rem 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-    .brand { font-weight: 700; font-size: 1.15rem; }
-    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .tab-btn {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: none;
-      padding: 0.5rem 0.9rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .tab-btn.active { background: var(--accent); }
-    main { max-width: 980px; margin: 1.5rem auto; padding: 0 1rem; }
-    .section { display: none; }
-    .section.active { display: block; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    h1 { font-size: 1.6rem; margin-bottom: 0.5rem; color: var(--primary); }
-    h2 { font-size: 1.2rem; margin-bottom: 0.75rem; color: var(--primary); }
-    p.muted { color: var(--muted); font-size: 0.95rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
-    input, select {
-      width: 100%;
-      padding: 0.55rem 0.7rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      margin-bottom: 0.75rem;
-    }
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 0.65rem 1.1rem;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-    .btn:hover { opacity: 0.92; }
-    .btn-secondary { background: #334155; }
-    .cert-box {
-      border: 2px dashed #94a3b8;
-      border-radius: 8px;
-      padding: 1.25rem;
-      background: #f8fafc;
-    }
-    .badge {
-      display: inline-block;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .badge-ok { background: var(--ok-bg); color: var(--ok); }
-    .badge-warn { background: var(--warn-bg); color: var(--warn); }
-    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 0.6rem; text-align: left; }
-    th { background: #f8fafc; color: var(--primary); }
-    @media print {
-      header, .no-print { display: none !important; }
-      body { background: #fff; }
-      .card { border: none; box-shadow: none; padding: 0; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geomix SAC | Ensayos de resistencia a la compresión de probetas de concreto</title>
+<meta name="description" content="Rotura de probetas de concreto con calendarización de muestras, traslado al laboratorio y resultados inmediatos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concreto:#E7E5E0;
+    --concreto-oscuro:#CFCCC4;
+    --grafito:#20262B;
+    --teal:#0E5F63;
+    --marino:#12285A;
+    --aviso:#F2B705;
+    --blanco:#FBFAF8;
+    --radio:6px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Public Sans",system-ui,sans-serif;color:var(--grafito);background:var(--blanco);line-height:1.6;font-size:17px}
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.1;letter-spacing:-.01em}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--aviso);outline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* Cabecera */
+  header{background:var(--grafito);color:var(--blanco);position:sticky;top:0;z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .marca{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.35rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .marca i{width:26px;height:26px;background:var(--teal);border-radius:4px;display:inline-block;border:2px solid var(--blanco)}
+  nav{display:flex;gap:22px;align-items:center}
+  nav a{text-decoration:none;font-size:.95rem;font-weight:500}
+  nav a:hover{text-decoration:underline}
+  .btn{display:inline-block;font-family:"Archivo",sans-serif;font-weight:700;font-size:1rem;padding:13px 22px;border-radius:var(--radio);text-decoration:none;border:2px solid transparent;cursor:pointer}
+  .btn-aviso{background:var(--aviso);color:var(--grafito)}
+  .btn-aviso:hover{background:#ffcb1f}
+  .btn-linea{border-color:var(--grafito);color:var(--grafito);background:transparent}
+  .btn-linea:hover{background:var(--grafito);color:var(--blanco)}
+  nav .btn{padding:8px 16px;font-size:.92rem}
+
+  /* Hero */
+  .hero{background:var(--concreto);padding:64px 0 56px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;color:var(--grafito)}
+  .hero p{margin:20px 0 28px;max-width:46ch;font-size:1.08rem}
+  .acciones{display:flex;gap:12px;flex-wrap:wrap}
+  .curva{background:var(--grafito);border-radius:var(--radio);padding:18px 18px 12px;color:var(--blanco)}
+  .curva svg{width:100%;height:auto;display:block}
+  .curva figcaption{font-size:.85rem;opacity:.8;margin-top:8px}
+  .curva .trazo{stroke-dasharray:640;stroke-dashoffset:640;animation:dibujar 2.4s ease-out .3s forwards}
+  .curva .pico{opacity:0;animation:aparece .4s ease-out 2.5s forwards}
+  @keyframes dibujar{to{stroke-dashoffset:0}}
+  @keyframes aparece{to{opacity:1}}
+
+  /* Secciones */
+  section{padding:68px 0}
+  .titulo{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;margin-bottom:12px}
+  .intro{max-width:56ch;margin-bottom:36px}
+
+  .servicios{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:2px solid var(--grafito);border-radius:var(--radio);overflow:hidden}
+  .servicios article{padding:28px;border-right:2px solid var(--grafito);border-bottom:2px solid var(--grafito)}
+  .servicios article:nth-child(2n){border-right:0}
+  .servicios article:nth-last-child(-n+2){border-bottom:0}
+  .servicios h3{font-size:1.25rem;margin-bottom:8px;color:var(--teal)}
+
+  .proceso{background:var(--marino);color:var(--blanco)}
+  .proceso ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:paso}
+  .proceso li{counter-increment:paso;border-top:4px solid var(--aviso);padding-top:14px}
+  .proceso li::before{content:"Paso " counter(paso);display:block;font-family:"Archivo",sans-serif;font-weight:700;color:var(--aviso);margin-bottom:6px}
+  .proceso li strong{display:block;font-family:"Archivo",sans-serif;font-size:1.15rem;margin-bottom:4px}
+  .proceso li span{opacity:.85;font-size:.95rem}
+
+  /* Formulario */
+  .solicitud .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+  form{background:var(--concreto);padding:28px;border-radius:var(--radio);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .campo{display:flex;flex-direction:column;gap:5px}
+  .campo.ancho{grid-column:1/-1}
+  label{font-weight:600;font-size:.92rem}
+  input,select,textarea{font:inherit;padding:11px 12px;border:2px solid var(--concreto-oscuro);border-radius:var(--radio);background:var(--blanco);color:var(--grafito);width:100%}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal)}
+  textarea{min-height:90px;resize:vertical}
+  form .btn{grid-column:1/-1;text-align:center}
+  .nota{grid-column:1/-1;font-size:.88rem;opacity:.8}
+
+  .contacto{background:var(--concreto)}
+  .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .datos div{border-left:4px solid var(--teal);padding-left:14px}
+  .datos strong{display:block;font-family:"Archivo",sans-serif;font-size:1.05rem}
+
+  footer{background:var(--grafito);color:var(--blanco);padding:26px 0;font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .whatsapp{position:fixed;right:18px;bottom:18px;background:#1FAF5A;color:#fff;font-family:"Archivo",sans-serif;font-weight:700;padding:13px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:20}
+
+  @media (max-width:860px){
+    .hero .wrap,.solicitud .wrap{grid-template-columns:1fr}
+    .proceso ol{grid-template-columns:repeat(2,1fr)}
+    .datos{grid-template-columns:1fr}
+    nav a:not(.btn){display:none}
+  }
+  @media (max-width:560px){
+    .servicios{grid-template-columns:1fr}
+    .servicios article{border-right:0 !important;border-bottom:2px solid var(--grafito) !important}
+    .servicios article:last-child{border-bottom:0 !important}
+    form{grid-template-columns:1fr}
+    .proceso ol{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .curva .trazo{animation:none;stroke-dashoffset:0}
+    .curva .pico{animation:none;opacity:1}
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">LABCONCRETO DEMO | Ensayos a Compresión</div>
-    <nav class="tabs no-print">
-      <button class="tab-btn active" onclick="showTab('web', this)">1. Web Comercial</button>
-      <button class="tab-btn" onclick="showTab('sim', this)">2. Simulador de Ensayo</button>
-      <button class="tab-btn" onclick="showTab('portal', this)">3. Portal Cliente (Servidor)</button>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#inicio"><i aria-hidden="true"></i>Geomix SAC</a>
+    <nav aria-label="Principal">
+      <a href="#servicio">Servicio</a>
+      <a href="#proceso">Cómo funciona</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn-aviso" href="#solicitud">Solicitar rotura</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <!-- PESTAÑA 1: LANDING PAGE -->
-    <section id="web" class="section active">
-      <div class="card">
-        <h1>Ensayos de Resistencia a la Compresión de Concreto</h1>
-        <p class="muted">
-          Control de calidad para obras y constructoras: registro de testigos/probetas, cálculo de resistencia (kg/cm²)
-          y emisión de certificados digitales en su propio servidor.
-        </p>
-        <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
-          <button class="btn" onclick="showTab('sim', document.querySelectorAll('.tab-btn')[1])">Probar Simulador de Cálculo</button>
-          <button class="btn btn-secondary" onclick="showTab('portal', document.querySelectorAll('.tab-btn')[2])">Ver Portal de Clientes</button>
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Ensayos de resistencia a la compresión de probetas de concreto</h1>
+        <p>Programamos la rotura de sus muestras, recogemos las probetas en su obra y le entregamos resultados inmediatos.</p>
+        <div class="acciones">
+          <a class="btn btn-aviso" href="#solicitud">Solicitar rotura de probetas</a>
+          <a class="btn btn-linea" href="https://wa.me/51987721066" target="_blank" rel="noopener">Escribir por WhatsApp</a>
         </div>
       </div>
+      <figure class="curva">
+        <svg viewBox="0 0 400 260" role="img" aria-label="Gráfico de carga contra deformación de una probeta hasta su rotura">
+          <line x1="40" y1="220" x2="380" y2="220" stroke="#8d969c" stroke-width="2"/>
+          <line x1="40" y1="20" x2="40" y2="220" stroke="#8d969c" stroke-width="2"/>
+          <path class="trazo" d="M40 220 C 120 190, 170 90, 250 50 C 290 32, 310 38, 322 62 L 346 190" fill="none" stroke="#F2B705" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="pico">
+            <circle cx="290" cy="38" r="7" fill="#F2B705"/>
+            <text x="190" y="22" fill="#FBFAF8" font-size="14" font-family="Public Sans, sans-serif">Carga máxima: rotura de la probeta</text>
+          </g>
+          <text x="210" y="244" fill="#c9cfd3" font-size="12" font-family="Public Sans, sans-serif">Deformación</text>
+          <text x="10" y="120" fill="#c9cfd3" font-size="12" font-family="Public Sans, sans-serif" transform="rotate(-90 14 120)">Carga</text>
+        </svg>
+        <figcaption>Así se comporta una probeta al ser comprimida hasta romperse.</figcaption>
+      </figure>
+    </div>
+  </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <h2>Rotura a 7, 14 y 28 días</h2>
-          <p class="muted">Seguimiento ordenado de fechas de ensayo para probetas cilíndricas estándar de 15 cm × 30 cm.</p>
-        </div>
-        <div class="card">
-          <h2>Certificados Rápidos</h2>
-          <p class="muted">Generación estandarizada con carga máxima, esfuerzo obtenido y porcentaje respecto a f'c.</p>
-        </div>
-        <div class="card">
-          <h2>Servidor Centralizado</h2>
-          <p class="muted">Respaldo interno de registros y acceso ágil para que cada cliente consulte sus resultados.</p>
-        </div>
+  <section id="servicio">
+    <div class="wrap">
+      <h2 class="titulo">Lo que incluye nuestro servicio</h2>
+      <p class="intro">Medimos la resistencia de las probetas de su concreto para que usted sepa si cumple lo especificado en obra.</p>
+      <div class="servicios">
+        <article>
+          <h3>Calendarización de muestras</h3>
+          <p>Reservamos fecha para cada rotura solicitada, según la edad de curado de sus probetas.</p>
+        </article>
+        <article>
+          <h3>Procesos garantizados</h3>
+          <p>Cada ensayo se realiza con procedimiento controlado, y usted recibe un resultado confiable.</p>
+        </article>
+        <article>
+          <h3>Resultados inmediatos</h3>
+          <p>Le comunicamos la resistencia obtenida apenas termina el ensayo.</p>
+        </article>
+        <article>
+          <h3>Traslado de probetas al laboratorio</h3>
+          <p>Recogemos las probetas en su obra para que usted no pierda tiempo ni arriesgue las muestras.</p>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- PESTAÑA 2: SIMULADOR DE ENSAYO Y CERTIFICADO -->
-    <section id="sim" class="section">
-      <div class="grid-2">
-        <div class="card no-print">
-          <h2>Registrar Probeta de Prueba</h2>
-          <label>Cliente / Obra</label>
-          <input id="obra" type="text" value="Obra Residencial Los Álamos" />
+  <section class="proceso" id="proceso">
+    <div class="wrap">
+      <h2 class="titulo">Cómo funciona</h2>
+      <p class="intro">Cuatro pasos desde que usted nos avisa hasta que tiene el resultado.</p>
+      <ol>
+        <li><strong>Solicite</strong><span>Complete el formulario o escríbanos por WhatsApp.</span></li>
+        <li><strong>Programamos</strong><span>Confirmamos la fecha de rotura de sus muestras.</span></li>
+        <li><strong>Recogemos</strong><span>Trasladamos las probetas desde su obra al laboratorio.</span></li>
+        <li><strong>Entregamos</strong><span>Rompemos las probetas y le damos el resultado de inmediato.</span></li>
+      </ol>
+    </div>
+  </section>
 
-          <label>Código de Probeta / Muestra</label>
-          <input id="codigo" type="text" value="PROB-2026-014" />
-
-          <div class="grid-2">
-            <div>
-              <label>Edad de ensayo (días)</label>
-              <select id="edad">
-                <option value="7">7 días</option>
-                <option value="14">14 días</option>
-                <option value="28" selected>28 días</option>
-              </select>
-            </div>
-            <div>
-              <label>f'c diseño (kg/cm²)</label>
-              <input id="fc" type="number" value="210" min="50" step="10" />
-            </div>
-          </div>
-
-          <label>Carga máxima registrada (kgf)</label>
-          <input id="carga" type="number" value="40500" min="100" step="100" />
-
-          <button class="btn" onclick="calcularEnsayo()">Calcular y Actualizar Vista</button>
-          <button class="btn btn-secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
-        </div>
-
-        <div class="card">
-          <h2>Vista Previa de Resultado (Ejemplo)</h2>
-          <div id="certificado" class="cert-box">
-            <p><strong>Obra:</strong> <span id="out-obra">Obra Residencial Los Álamos</span></p>
-            <p><strong>Código:</strong> <span id="out-codigo">PROB-2026-014</span> | <strong>Edad:</strong> <span id="out-edad">28 días</span></p>
-            <p><strong>Área probeta Ø15 cm:</strong> ~176.71 cm²</p>
-            <p><strong>Resistencia obtenida:</strong> <strong id="out-res">229.19 kg/cm²</strong></p>
-            <p><strong>Resistencia de diseño (f'c):</strong> <span id="out-fc">210 kg/cm²</span></p>
-            <p style="margin-top: 0.5rem;">
-              <strong>Cumplimiento:</strong> <span id="out-pct">109.1% de f'c</span>
-              <span id="out-badge" class="badge badge-ok">CUMPLE REFERENCIAL</span>
-            </p>
-            <p class="muted" style="margin-top: 0.75rem; font-size: 0.8rem;">
-              * Maqueta demostrativa con fines de presentación comercial.
-            </p>
-          </div>
-        </div>
+  <section class="solicitud" id="solicitud">
+    <div class="wrap">
+      <div>
+        <h2 class="titulo">Solicite la rotura de sus probetas</h2>
+        <p>Cuéntenos qué necesita. Al enviar, se abre WhatsApp con su solicitud ya escrita para que la mande a Geomix.</p>
       </div>
-    </section>
-
-    <!-- PESTAÑA 3: PORTAL DE CLIENTES EN SERVIDOR -->
-    <section id="portal" class="section">
-      <div class="card">
-        <h2>Consulta de Certificados en Servidor (Demo Cliente)</h2>
-        <p class="muted">Ejemplo de cómo un cliente o ingeniero residente buscaría sus ensayos desde el servidor.</p>
-        <div style="margin-top: 0.75rem; max-width: 360px;">
-          <label>Filtrar por obra o código</label>
-          <input id="filtro" type="text" placeholder="Ej. Los Álamos o PROB-014" onkeyup="filtrarTabla()" />
+      <form id="form-solicitud">
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" required autocomplete="name">
         </div>
-        <table id="tabla-ensayos">
-          <thead>
-            <tr>
-              <th>Código</th>
-              <th>Obra</th>
-              <th>Edad</th>
-              <th>Esfuerzo</th>
-              <th>Estado</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>PROB-2026-012</td>
-              <td>Obra Residencial Los Álamos</td>
-              <td>7 días</td>
-              <td>162.4 kg/cm²</td>
-              <td><span class="badge badge-ok">Listo</span></td>
-            </tr>
-            <tr>
-              <td>PROB-2026-014</td>
-              <td>Obra Residencial Los Álamos</td>
-              <td>28 días</td>
-              <td>229.2 kg/cm²</td>
-              <td><span class="badge badge-ok">Listo</span></td>
-            </tr>
-            <tr>
-              <td>PROB-2026-019</td>
-              <td>Pavimentación Sector Norte</td>
-              <td>14 días</td>
-              <td>178.0 kg/cm²</td>
-              <td><span class="badge badge-warn">En revisión</span></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="campo">
+          <label for="empresa">Empresa u obra</label>
+          <input id="empresa" name="empresa" autocomplete="organization">
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" required autocomplete="tel">
+        </div>
+        <div class="campo">
+          <label for="servicio-tipo">Servicio</label>
+          <select id="servicio-tipo" name="servicio">
+            <option>Rotura de probetas (las llevo al laboratorio)</option>
+            <option>Traslado de probetas y rotura</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="cantidad">Cantidad de probetas</label>
+          <input id="cantidad" name="cantidad" type="number" min="1" required>
+        </div>
+        <div class="campo">
+          <label for="fc">Resistencia de diseño f’c (kg/cm²)</label>
+          <input id="fc" name="fc" inputmode="numeric" placeholder="Ejemplo: 210">
+        </div>
+        <div class="campo">
+          <label for="fecha">Fecha de rotura deseada</label>
+          <input id="fecha" name="fecha" type="date">
+        </div>
+        <div class="campo">
+          <label for="direccion">Dirección de recojo</label>
+          <input id="direccion" name="direccion" placeholder="Solo si pide traslado">
+        </div>
+        <div class="campo ancho">
+          <label for="comentarios">Comentarios</label>
+          <textarea id="comentarios" name="comentarios"></textarea>
+        </div>
+        <button class="btn btn-aviso" type="submit">Enviar solicitud por WhatsApp</button>
+        <p class="nota">También puede escribirnos a contactos.geomix@gmail.com</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <h2 class="titulo">Contacto</h2>
+      <p class="intro">Hablemos de sus muestras.</p>
+      <div class="datos">
+        <div><strong>WhatsApp y llamadas</strong><a href="https://wa.me/51987721066">987 721 066</a></div>
+        <div><strong>Correo</strong><a href="mailto:contactos.geomix@gmail.com">contactos.geomix@gmail.com</a></div>
+        <div><strong>Facebook</strong><a href="https://www.facebook.com/geomixsac/" target="_blank" rel="noopener">facebook.com/geomixsac</a></div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
 
-  <script>
-    function showTab(id, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      if (btn) btn.classList.add('active');
-    }
+<footer>
+  <div class="wrap">
+    <span>© <span id="anio">2026</span> Geomix SAC</span>
+    <span>Ensayos de resistencia a la compresión de probetas de concreto</span>
+  </div>
+</footer>
 
-    function calcularEnsayo() {
-      const obra = document.getElementById('obra').value.trim() || 'Sin especificar';
-      const codigo = document.getElementById('codigo').value.trim() || 'SIN-COD';
-      const edad = document.getElementById('edad').value;
-      const fc = parseFloat(document.getElementById('fc').value) || 210;
-      const carga = parseFloat(document.getElementById('carga').value) || 0;
+<a class="whatsapp" href="https://wa.me/51987721066?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20la%20rotura%20de%20probetas" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
 
-      // Área nominal de cilindro de 15 cm de diámetro: pi * (7.5)^2
-      const area = Math.PI * Math.pow(7.5, 2);
-      const esfuerzo = carga / area;
-      const pct = (esfuerzo / fc) * 100;
+<script>
+  // Número de WhatsApp de Geomix (código de país de Perú + número)
+  var NUMERO = "51987721066";
+  document.getElementById("anio").textContent = new Date().getFullYear();
 
-      document.getElementById('out-obra').textContent = obra;
-      document.getElementById('out-codigo').textContent = codigo;
-      document.getElementById('out-edad').textContent = edad + ' días';
-      document.getElementById('out-res').textContent = esfuerzo.toFixed(2) + ' kg/cm²';
-      document.getElementById('out-fc').textContent = fc + ' kg/cm²';
-      document.getElementById('out-pct').textContent = pct.toFixed(1) + '% de f\'c';
-
-      const badge = document.getElementById('out-badge');
-      if (pct >= 100) {
-        badge.textContent = 'CUMPLE REFERENCIAL';
-        badge.className = 'badge badge-ok';
-      } else {
-        badge.textContent = 'MENOR A f\'c';
-        badge.className = 'badge badge-warn';
-      }
-    }
-
-    function filtrarTabla() {
-      const q = document.getElementById('filtro').value.toLowerCase();
-      const filas = document.querySelectorAll('#tabla-ensayos tbody tr');
-      filas.forEach(tr => {
-        const texto = tr.textContent.toLowerCase();
-        tr.style.display = texto.includes(q) ? '' : 'none';
-      });
-    }
-  </script>
+  document.getElementById("form-solicitud").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var v = function (n) { return (f.elements[n].value || "").trim(); };
+    var lineas = [
+      "Hola Geomix, quiero solicitar un servicio de rotura de probetas.",
+      "Nombre: " + v("nombre"),
+      v("empresa") ? "Empresa u obra: " + v("empresa") : "",
+      "Teléfono: " + v("telefono"),
+      "Servicio: " + v("servicio"),
+      "Cantidad de probetas: " + v("cantidad"),
+      v("fc") ? "f’c: " + v("fc") + " kg/cm²" : "",
+      v("fecha") ? "Fecha deseada: " + v("fecha") : "",
+      v("direccion") ? "Dirección de recojo: " + v("direccion") : "",
+      v("comentarios") ? "Comentarios: " + v("comentarios") : ""
+    ].filter(Boolean);
+    window.open("https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(lineas.join("\n")), "_blank", "noopener");
+  });
+</script>
 </body>
 </html>
